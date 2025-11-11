@@ -1,3 +1,4 @@
+import { Controller } from './controller.js';
 var controller;
 var canvas;
 var ctx;
@@ -12,7 +13,7 @@ function init() {
     document.body.appendChild(c);
     canvas = c
 
-    controller = new Controller(canvas, ctx);
+    controller = new Controller(canvas, ctx, c.width, c.height);
     window.requestAnimationFrame(loop, canvas);
 }
 
@@ -20,14 +21,12 @@ function init() {
 function draw() {
     var width = canvas.width;
     var height = canvas.height;
-
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.globalCompositeOperation = 'source-over';
-
+    ctx.globalAlpha = 1.0;
+    ctx.clearRect(0, 0, width, height)
+    ctx.globalCompositeOperation = 'source-over'
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, width, height);
-
+    ctx.globalCompositeOperation = 'lighter'
     controller.draw(ctx);
 }
 
@@ -48,5 +47,4 @@ function loop(timestamp) {
 }
 
 var lastRender = 0;
-var sparks = [];
 init();
